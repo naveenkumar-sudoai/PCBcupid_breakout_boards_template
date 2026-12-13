@@ -11,6 +11,7 @@ This template uses relative paths (`${KIPRJMOD}`) for all libraries, meaning you
 *   `pcbcupid_footprint.pretty/` - Pre-linked PCBCupid PCB footprints.
 *   `3Dmodels/` - A dedicated folder to store your `.step` files.
 *   `sym-lib-table` & `fp-lib-table` - The configuration files that make this template portable.
+*   `update_libs.sh` - A bash script to automatically fetch the latest libraries from PCBCupid's GitHub.
 
 ## 🛠️ How to Use This Template
 
@@ -21,15 +22,11 @@ This template uses relative paths (`${KIPRJMOD}`) for all libraries, meaning you
 
 ---
 
-## 🖼️ How to Add 3D Models (Crucial Step)
+## 🔄 Keeping the Libraries Updated
 
-Because 3D models (`.step` files) are usually large and specific to manufacturers, this template does not include them by default. However, the folder structure is already set up for them.
+PCBCupid frequently adds new components to their hardware library. To ensure your template has the absolute latest symbols and footprints without manually re-downloading, use the included update script.
 
-1. Download the `.step` file for your component (from SnapEDA, GrabCAD, or the manufacturer).
-2. Drop the `.step` file into the **`3Dmodels`** folder in this project.
-3. In KiCad, open the **Footprint Editor**.
-4. Open the properties of the footprint you want to link.
-5. Go to the **3D Models** tab and click the `+` button.
-6. Set the 3D Model Path using the `${KIPRJMOD}` variable. For example:
-   ```text
-   ${KIPRJMOD}/3Dmodels/your_component_name.step
+1. Open your terminal and navigate to the template folder.
+2. Make the script executable (first time only):
+   ```bash
+   chmod +x update_libs.sh
