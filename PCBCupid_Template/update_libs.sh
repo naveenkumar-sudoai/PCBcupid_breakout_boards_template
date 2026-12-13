@@ -1,8 +1,7 @@
 #!/bin/bash
 
 # Configuration
-REPO_URL="https://github.com/pcbcupid/pcbcupid-hardware-library.git"
-# Get the directory where the script is located
+REPO_URL="https://github.com/pcbcupid/pcbcupid-hardware-libraries.git"
 TEMPLATE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TEMP_CLONE_DIR="/tmp/pcbcupid-temp-$$"
 
@@ -21,13 +20,18 @@ fi
 echo "📦 Updating Symbols..."
 cp "$TEMP_CLONE_DIR/pcbcupid_symbol_lib.kicad_sym" "$TEMPLATE_DIR/"
 
-# 3. Copy the new footprints (overwrite existing folder)
+# 3. Copy the new footprints
 echo "👣 Updating Footprints..."
 rm -rf "$TEMPLATE_DIR/pcbcupid_footprint.pretty"
 cp -r "$TEMP_CLONE_DIR/pcbcupid_footprint.pretty" "$TEMPLATE_DIR/"
 
-# 4. Clean up the temporary folder
+# 4. Copy the new 3D models
+echo "🧊 Updating 3D Models..."
+rm -rf "$TEMPLATE_DIR/pcbcupid_3dmodels"
+cp -r "$TEMP_CLONE_DIR/pcbcupid_3dmodels" "$TEMPLATE_DIR/"
+
+# Clean up the temporary folder
 rm -rf "$TEMP_CLONE_DIR"
 
-echo "✅ Success! Your PCBCupid symbols and footprints are fully up to date."
+echo "✅ Success! Your PCBCupid symbols, footprints, and 3D models are up to date."
 echo "💡 Tip: Restart KiCad if it was open to load the new components."
